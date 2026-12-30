@@ -1,0 +1,8 @@
+{
+  // Cloudflare publishes the site on every push to main. What is not part of the site: .assetsignore
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "alilotdror",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "assets": { "directory": "." }
+}
