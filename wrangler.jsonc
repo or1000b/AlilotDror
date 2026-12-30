@@ -4,5 +4,9 @@
   "name": "alilotdror",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "alilotdror.com", "custom_domain": true },
+    { "pattern": "www.alilotdror.com", "custom_domain": true }
+  ],
   "assets": { "directory": "." }
 }
