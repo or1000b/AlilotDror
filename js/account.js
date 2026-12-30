@@ -20,6 +20,8 @@ window.ACCOUNT = (function () {
 
   return {
     // No payment company is connected yet. When there is one, buy() starts the payment.
+    // While false, visitors see no sign-in link and no purchase terms, and paid episodes as "soon".
+    // account.html itself still works, so the admin can sign in there.
     canBuy: false,
     buy: function () { return Promise.reject({ code: "payments_closed" }); },
 

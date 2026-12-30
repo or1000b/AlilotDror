@@ -42,11 +42,18 @@
     if (section) section.hidden = !items.length;
   }
 
+  // Before anything loads, so that nothing appears and then vanishes.
+  if (!ACCOUNT.canBuy) {
+    $$("[data-account-link]").forEach(function (a) { a.hidden = true; });
+    $$('a[href^="terms.html"]').forEach(function (a) { if (!a.closest("form")) a.hidden = true; });
+  }
+
   // Parts that every page has: the footer line and the sign-in link.
   function common(user) {
     fill(document, { tagline: S.tagline });
     $$("[data-account-link]").forEach(function (a) {
       a.href = user ? "my-episodes.html" : "account.html";
+      a.hidden = !user && !ACCOUNT.canBuy;
       $("[data-account-label]", a).textContent = user ? "הפרקים שלי" : "כניסה";
     });
     $$("[data-admin-link]").forEach(function (a) { a.hidden = !admin; });
@@ -63,7 +70,7 @@
       root.classList.toggle("is-owned", !!owned[ep.id]);
       root.classList.toggle("has-image", !!ep.cover);
       fill(root, {
-        cta: locked(ep) ? "לקניית הפרק" : "קריאת הפרק",
+        cta: ok && locked(ep) ? "לקניית הפרק" : "קריאת הפרק",
         number: ep.number, title: ep.title, summary: ep.summary,
         cover: ep.cover,
         status: !ok ? "בקרוב" : owned[ep.id] ? "נקנה" : ep.price ? money(ep.price) : "חינם"
@@ -232,6 +239,7 @@
         p.episode = S.episodes.filter(function (e) { return e.dbId === p.episode; })[0];
         owned[p.episode.id] = true;
       });
+      if (!ACCOUNT.canBuy) S.episodes.forEach(function (ep) { if (locked(ep) && ep.status === "published") ep.status = "soon"; });
       common(r[1]);
       var app = $("[data-reader]"), ctx = { site: S, user: r[1], purchases: r[2] };
       if (!app) { if (!$("[data-page]")) home(); return ctx; }
