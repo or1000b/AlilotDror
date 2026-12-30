@@ -1,0 +1,10 @@
+# Browser protections, sent by Cloudflare with every page and file.
+# Content-Security-Policy: only the site itself, its database and Cloudflare's visit statistics may be loaded. A new outside service
+# (payments, statistics, embedded video) must be added here, or the browser will block it.
+/*
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://oqfjnuwmyhkkejdlnonz.supabase.co; connect-src 'self' https://oqfjnuwmyhkkejdlnonz.supabase.co https://cloudflareinsights.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
