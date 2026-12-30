@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>קניית פרק | עלילות דרור</title>
+  <meta name="description" content="רכישת פרק בסדרת הקומיקס עלילות דרור.">
+  <link rel="icon" type="image/png" href="assets/img/icon-256.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html">
+        <img class="site-brand__icon" src="assets/img/logo-240.webp" width="240" height="164" alt="">
+        <span class="site-brand__name">עלילות דרור</span>
+      </a>
+
+      <nav class="site-nav" aria-label="ניווט ראשי">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html#episodes">פרקים</a></li>
+          <li><a class="site-nav__link" href="index.html#about">על הסדרה</a></li>
+          <li><a class="site-nav__link" href="index.html#characters">דמויות</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="site-account" data-account-link href="account.html">
+          <svg class="site-account__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20a7 7 0 0 1 14 0"/>
+          </svg>
+          <span data-account-label>כניסה</span>
+        </a>
+        <a class="site-admin-link" data-admin-link href="admin.html" hidden>ניהול</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shop-main shop-main--buy" data-page="buy">
+    <p class="load-error" data-load-error role="alert" hidden>האתר לא נטען כרגע. בדקו את החיבור לאינטרנט ורעננו את העמוד.</p>
+    <div class="shop-shell shop-shell--buy">
+      <p class="demo-strip" data-closed-note hidden>הקנייה עוד לא פעילה באתר. אי אפשר לשלם כרגע.</p>
+
+      <!-- Purchase offer view -->
+      <section class="buy-layout" data-view="offer" aria-labelledby="buy-episode-title" hidden>
+        <article class="buy-offer parchment-frame">
+          <div class="woven-band woven-band--thin shop-card__band" aria-hidden="true"></div>
+          <div class="buy-offer__inner">
+            <div class="buy-cover">
+              <img class="buy-cover__img" data-f="cover" hidden width="896" height="1344" alt="">
+              <div class="buy-cover__placeholder" aria-hidden="true"></div>
+            </div>
+
+            <div class="buy-offer__meta">
+              <span class="seal-badge buy-offer__seal">
+                <span class="buy-offer__seal-label">פרק</span>
+                <span class="buy-offer__seal-num" data-f="number"></span>
+              </span>
+
+              <h1 class="buy-offer__title" id="buy-episode-title" data-f="title"></h1>
+
+              <p class="buy-price" data-f="price"></p>
+            </div>
+
+            <p class="buy-offer__summary text-muted" data-f="summary"></p>
+          </div>
+        </article>
+
+        <div class="buy-box parchment-frame">
+          <div class="woven-band woven-band--thin shop-card__band" aria-hidden="true"></div>
+          <div class="buy-box__inner">
+            <!-- Step 1: Signed out -->
+            <div class="buy-step buy-step--gate" data-step="signed-out" hidden>
+              <p class="buy-step__text">כדי לקנות צריך חשבון, כדי שהפרק יישמר אצלכם.</p>
+              <div class="buy-step__actions">
+                <a class="btn btn--primary btn--block" data-login href="account.html">כניסה</a>
+                <a class="btn btn--secondary btn--block" data-signup href="account.html?mode=signup">הרשמה</a>
+              </div>
+            </div>
+
+            <!-- Step 2: Already owned -->
+            <div class="buy-step buy-step--owned" data-step="owned" hidden>
+              <p class="buy-step__notice">
+                <svg class="buy-step__check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+                <span>הפרק הזה כבר שלכם.</span>
+              </p>
+              <div class="buy-step__actions">
+                <a class="btn btn--primary btn--block" data-read href="read.html">
+                  <span>קריאת הפרק</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5"/>
+                    <path d="M11 6l-6 6 6 6"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Step 3: Order summary & payment -->
+            <div class="buy-step buy-step--pay" data-step="pay" hidden>
+              <h2 class="buy-box__title">סיכום הזמנה</h2>
+              <div class="bronze-rule buy-box__rule" aria-hidden="true">
+                <span class="bronze-rule__mark"></span>
+              </div>
+
+              <dl class="order-rows">
+                <div class="order-rows__item">
+                  <dt class="order-rows__label">פרק</dt>
+                  <dd class="order-rows__value">
+                    <span data-f="number"></span>: <span data-f="title"></span>
+                  </dd>
+                </div>
+                <div class="order-rows__item">
+                  <dt class="order-rows__label">חשבון</dt>
+                  <dd class="order-rows__value">
+                    <span class="ltr-value" dir="ltr" data-f="email"></span>
+                  </dd>
+                </div>
+                <div class="order-rows__item order-rows__item--total">
+                  <dt class="order-rows__label">סך הכול</dt>
+                  <dd class="order-rows__value order-rows__total" data-f="price"></dd>
+                </div>
+              </dl>
+
+              <p class="buy-box__onetime">תשלום חד-פעמי, בלי מנוי.</p>
+
+              <div class="payment-slot">
+                <p class="payment-slot__text">כאן יופיע טופס התשלום של חברת הסליקה.</p>
+              </div>
+
+              <form class="form buy-form" data-form="buy">
+                <p class="form-message" data-form-message role="status" hidden></p>
+
+                <div class="field">
+                  <div class="check">
+                    <input class="check__input" id="buy-terms" name="terms" type="checkbox" required>
+                    <label class="check__label" for="buy-terms">קראתי את <a href="terms.html">תנאי הרכישה והביטול</a> ואני מסכים/ה להם.</label>
+                  </div>
+                  <p class="field__error" data-error-for="terms" hidden></p>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn btn--primary btn--block" type="submit">לתשלום</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Missing / unavailable episode view -->
+      <section class="shop-missing parchment-frame" data-view="missing" aria-labelledby="buy-missing-heading" hidden>
+        <div class="woven-band woven-band--thin shop-card__band" aria-hidden="true"></div>
+        <div class="shop-missing__inner">
+          <h1 class="shop-missing__title" id="buy-missing-heading">הפרק הזה לא למכירה כרגע</h1>
+          <div class="bronze-rule shop-missing__rule" aria-hidden="true">
+            <span class="bronze-rule__mark"></span>
+          </div>
+          <a class="btn btn--primary" href="index.html#episodes">לרשימת הפרקים</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img class="site-brand__icon" src="assets/img/logo-240.webp" width="240" height="164" alt="">
+        <div>
+          <p class="site-footer__title">עלילות דרור</p>
+          <p class="site-footer__tagline" data-f="tagline"></p>
+        </div>
+      </div>
+
+      <div class="site-footer__navs">
+        <nav class="site-footer__nav" aria-label="ניווט תחתון">
+          <a class="site-footer__link" href="index.html#episodes">פרקים</a>
+          <a class="site-footer__link" href="index.html#about">על הסדרה</a>
+          <a class="site-footer__link" href="index.html#characters">דמויות</a>
+          <a class="site-footer__link" href="#top">חזרה לראש העמוד</a>
+        </nav>
+
+        <nav class="site-footer__nav site-footer__nav--legal" aria-label="מידע משפטי">
+          <a class="site-footer__link" href="terms.html">תנאי רכישה</a>
+          <a class="site-footer__link" href="terms.html#cancel">ביטול עסקה</a>
+          <a class="site-footer__link" href="privacy.html">מדיניות פרטיות</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

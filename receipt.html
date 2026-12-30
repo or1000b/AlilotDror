@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>אישור רכישה | עלילות דרור</title>
+  <meta name="description" content="אישור רכישה של פרק באתר עלילות דרור.">
+  <link rel="icon" type="image/png" href="assets/img/icon-256.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html">
+        <img class="site-brand__icon" src="assets/img/logo-240.webp" width="240" height="164" alt="">
+        <span class="site-brand__name">עלילות דרור</span>
+      </a>
+
+      <nav class="site-nav" aria-label="ניווט ראשי">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html#episodes">פרקים</a></li>
+          <li><a class="site-nav__link" href="index.html#about">על הסדרה</a></li>
+          <li><a class="site-nav__link" href="index.html#characters">דמויות</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="site-account" data-account-link href="account.html">
+          <svg class="site-account__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20a7 7 0 0 1 14 0"/>
+          </svg>
+          <span data-account-label>כניסה</span>
+        </a>
+        <a class="site-admin-link" data-admin-link href="admin.html" hidden>ניהול</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shop-main shop-main--receipt" data-page="receipt">
+    <p class="load-error" data-load-error role="alert" hidden>האתר לא נטען כרגע. בדקו את החיבור לאינטרנט ורעננו את העמוד.</p>
+    <div class="shop-shell shop-shell--receipt">
+
+      <!-- Receipt document view -->
+      <section class="receipt-view" data-view="receipt" aria-labelledby="receipt-heading" hidden>
+        <article class="receipt-sheet parchment-frame">
+          <div class="woven-band woven-band--thin shop-card__band receipt-sheet__band" aria-hidden="true"></div>
+
+          <div class="receipt-sheet__inner">
+            <header class="receipt-sheet__header">
+              <h1 class="receipt-sheet__title" id="receipt-heading" data-f="heading">אישור רכישה</h1>
+              <div class="receipt-sheet__brand">
+                <img class="receipt-sheet__brand-icon" src="assets/img/logo-240.webp" width="240" height="164" alt="">
+                <span class="receipt-sheet__brand-name">עלילות דרור</span>
+              </div>
+            </header>
+
+            <div class="bronze-rule receipt-sheet__rule" aria-hidden="true">
+              <span class="bronze-rule__mark"></span>
+            </div>
+
+            <dl class="receipt-rows">
+              <div class="receipt-rows__item">
+                <dt class="receipt-rows__label">מספר הזמנה</dt>
+                <dd class="receipt-rows__value">
+                  <span class="ltr-value receipt-rows__code" dir="ltr" data-f="id"></span>
+                </dd>
+              </div>
+              <div class="receipt-rows__item">
+                <dt class="receipt-rows__label">תאריך</dt>
+                <dd class="receipt-rows__value" data-f="date"></dd>
+              </div>
+              <div class="receipt-rows__item">
+                <dt class="receipt-rows__label">פרק</dt>
+                <dd class="receipt-rows__value">
+                  <span data-f="number"></span>: <span data-f="title"></span>
+                </dd>
+              </div>
+              <div class="receipt-rows__item receipt-rows__item--amount">
+                <dt class="receipt-rows__label">סכום</dt>
+                <dd class="receipt-rows__value receipt-rows__amount" data-f="amount"></dd>
+              </div>
+              <div class="receipt-rows__item">
+                <dt class="receipt-rows__label">חשבון</dt>
+                <dd class="receipt-rows__value">
+                  <span class="ltr-value" dir="ltr" data-f="email"></span>
+                </dd>
+              </div>
+            </dl>
+
+            <section class="receipt-seller" aria-labelledby="receipt-seller-heading">
+              <h2 class="receipt-seller__heading" id="receipt-seller-heading">המוכר</h2>
+              <div class="receipt-seller__details">
+                <p class="receipt-seller__name" data-f="businessName"></p>
+                <p class="receipt-seller__line" data-f="businessId"></p>
+                <p class="receipt-seller__line" data-f="businessAddress"></p>
+                <p class="receipt-seller__line" dir="auto" data-f="businessEmail"></p>
+              </div>
+            </section>
+
+            <p class="receipt-note">זה אישור רכישה, לא חשבונית מס. [כאן יבוא הסבר על הקבלה הרשמית.]</p>
+          </div>
+        </article>
+
+        <div class="receipt-actions">
+          <a class="btn btn--primary receipt-actions__main" data-read href="read.html">
+            <span>קריאת הפרק</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"/>
+              <path d="M11 6l-6 6 6 6"/>
+            </svg>
+          </a>
+          <button class="btn btn--secondary receipt-actions__print" type="button" data-print>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9V3h12v6"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="7"/>
+            </svg>
+            <span>הדפסה</span>
+          </button>
+          <a class="btn btn--ghost receipt-actions__library" href="my-episodes.html">הפרקים שלי</a>
+        </div>
+      </section>
+
+      <!-- Missing receipt view -->
+      <section class="shop-missing parchment-frame" data-view="missing" aria-labelledby="receipt-missing-heading" hidden>
+        <div class="woven-band woven-band--thin shop-card__band" aria-hidden="true"></div>
+        <div class="shop-missing__inner">
+          <h1 class="shop-missing__title" id="receipt-missing-heading">אישור הרכישה לא נמצא</h1>
+          <div class="bronze-rule shop-missing__rule" aria-hidden="true">
+            <span class="bronze-rule__mark"></span>
+          </div>
+          <a class="btn btn--primary" href="my-episodes.html">הפרקים שלי</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img class="site-brand__icon" src="assets/img/logo-240.webp" width="240" height="164" alt="">
+        <div>
+          <p class="site-footer__title">עלילות דרור</p>
+          <p class="site-footer__tagline" data-f="tagline"></p>
+        </div>
+      </div>
+
+      <div class="site-footer__navs">
+        <nav class="site-footer__nav" aria-label="ניווט תחתון">
+          <a class="site-footer__link" href="index.html#episodes">פרקים</a>
+          <a class="site-footer__link" href="index.html#about">על הסדרה</a>
+          <a class="site-footer__link" href="index.html#characters">דמויות</a>
+          <a class="site-footer__link" href="#top">חזרה לראש העמוד</a>
+        </nav>
+
+        <nav class="site-footer__nav site-footer__nav--legal" aria-label="מידע משפטי">
+          <a class="site-footer__link" href="terms.html">תנאי רכישה</a>
+          <a class="site-footer__link" href="terms.html#cancel">ביטול עסקה</a>
+          <a class="site-footer__link" href="privacy.html">מדיניות פרטיות</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

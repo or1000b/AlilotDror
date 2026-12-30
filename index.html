@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>עלילות דרור</title>
+  <meta name="description" content="עלילות דרור, סדרת קומיקס בעברית.">
+  <link rel="icon" type="image/png" href="assets/img/icon-256.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="#top">
+        <img class="site-brand__icon" src="assets/img/logo-240.webp" width="240" height="164" alt="">
+        <span class="site-brand__name">עלילות דרור</span>
+      </a>
+
+      <nav class="site-nav" aria-label="ניווט ראשי">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#episodes">פרקים</a></li>
+          <li><a class="site-nav__link" href="#about">על הסדרה</a></li>
+          <li><a class="site-nav__link" href="#characters">דמויות</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="site-account" data-account-link href="account.html">
+          <svg class="site-account__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20a7 7 0 0 1 14 0"/>
+          </svg>
+          <span data-account-label>כניסה</span>
+        </a>
+        <a class="site-admin-link" data-admin-link href="admin.html" hidden>ניהול</a>
+        <a class="btn btn--primary btn--sm site-nav__cta" data-read-first href="read.html">התחילו לקרוא</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <p class="load-error" data-load-error role="alert" hidden>האתר לא נטען כרגע. בדקו את החיבור לאינטרנט ורעננו את העמוד.</p>
+    <!-- Hero: Painted Judean palace terrace with the series logo in the golden sky -->
+    <section class="hero" aria-label="שער הסדרה">
+      <div class="hero__shell">
+        <div class="hero-stage">
+          <img
+            class="hero-stage__art"
+            src="assets/img/hero.webp"
+            width="1344"
+            height="756"
+            fetchpriority="high"
+            alt="מרפסת אבן ירושלמית עם עמודים מגולפים ווילונות ארגמן המשקיפה אל עיר קדומה מוקפת חומה והרים תחת שמיים זהובים"
+          >
+          <div class="hero-stage__masthead">
+            <h1 class="hero-stage__title">
+              <span class="sr-only">עלילות דרור</span>
+              <img
+                class="hero-stage__logo"
+                src="assets/img/logo.webp"
+                srcset="assets/img/logo-700.webp 700w, assets/img/logo.webp 1341w"
+                sizes="(max-width: 704px) 62vw, (max-width: 1504px) 37vw, 553px"
+                width="1341"
+                height="914"
+                alt="עלילות דרור"
+              >
+            </h1>
+          </div>
+        </div>
+
+        <div class="hero-ledge" data-surface="dark">
+          <div class="hero-ledge__inner">
+            <p class="hero-ledge__tagline text-lead" data-f="tagline"></p>
+            <div class="hero-ledge__actions">
+              <a class="btn btn--primary hero-ledge__cta" data-read-first href="read.html">
+                <span>התחילו לקרוא</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"/>
+                  <path d="M11 6l-6 6 6 6"/>
+                </svg>
+              </a>
+              <a class="btn btn--on-dark" href="#episodes">לרשימת הפרקים</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Episodes -->
+    <section class="home-section home-section--episodes" id="episodes" data-section aria-labelledby="episodes-heading">
+      <div class="container">
+        <div class="section-header scribe-banner">
+          <div class="scribe-plaque parchment-frame">
+            <h2 class="scribe-title" id="episodes-heading">פרקים</h2>
+          </div>
+          <div class="woven-band scribe-banner__band" aria-hidden="true"></div>
+        </div>
+
+        <div class="episodes-grid" data-list="episode"></div>
+
+        <template data-tpl="episode">
+          <article class="episode-card parchment-frame parchment-frame--interactive">
+            <div class="episode-card__media">
+              <img class="episode-card__cover" data-f="cover" hidden width="896" height="1344" alt="">
+              <div class="episode-card__placeholder" aria-hidden="true"></div>
+
+              <div class="episode-card__badges">
+                <span class="seal-badge episode-card__seal">
+                  <span class="episode-card__seal-label">פרק</span>
+                  <span class="episode-card__seal-num" data-f="number"></span>
+                </span>
+                <span class="seal-badge seal-badge--dark episode-card__status" data-f="status"></span>
+              </div>
+            </div>
+
+            <div class="episode-card__body">
+              <h3 class="episode-card__title" data-f="title"></h3>
+              <p class="episode-card__summary text-muted" data-f="summary"></p>
+              <div class="episode-card__footer">
+                <a class="btn btn--primary btn--block episode-card__cta" data-read>
+                  <span class="episode-card__cta-avail">
+                    <span data-f="cta">קריאת הפרק</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 12H5"/>
+                      <path d="M11 6l-6 6 6 6"/>
+                    </svg>
+                  </span>
+                  <span class="episode-card__cta-soon">בקרוב</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </template>
+      </div>
+    </section>
+
+    <!-- About the series -->
+    <section class="home-section home-section--about stone-band" id="about" data-section aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-folio parchment-frame parchment-column">
+          <div class="about-folio__header">
+            <h2 class="scribe-title about-folio__heading" id="about-heading">על הסדרה</h2>
+            <div class="bronze-rule about-folio__rule" aria-hidden="true">
+              <span class="bronze-rule__mark"></span>
+            </div>
+          </div>
+
+          <div class="about-copy parchment-ruled" data-list="about"></div>
+        </div>
+
+        <template data-tpl="about">
+          <p class="about-copy__p"></p>
+        </template>
+      </div>
+    </section>
+
+    <!-- Characters -->
+    <section class="home-section home-section--characters" id="characters" data-section aria-labelledby="characters-heading">
+      <div class="container">
+        <div class="section-header scribe-banner">
+          <div class="scribe-plaque parchment-frame">
+            <h2 class="scribe-title" id="characters-heading">דמויות</h2>
+          </div>
+          <div class="woven-band scribe-banner__band" aria-hidden="true"></div>
+        </div>
+
+        <div class="characters-grid" data-list="character"></div>
+
+        <template data-tpl="character">
+          <article class="character-card parchment-frame">
+            <div class="character-card__portrait">
+              <img class="character-card__img" data-f="image" hidden width="960" height="960" alt="">
+              <div class="character-card__empty">
+                <img class="character-card__empty-art" src="assets/img/portrait-empty.webp" width="960" height="960" loading="lazy" alt="" aria-hidden="true">
+                <span class="character-card__empty-tag">עדיין אין איור</span>
+              </div>
+            </div>
+
+            <div class="character-card__body">
+              <div class="character-card__head">
+                <h3 class="character-card__name" data-f="name"></h3>
+                <span class="character-card__role section-kicker" data-f="role"></span>
+              </div>
+              <p class="character-card__text text-muted" data-f="text"></p>
+            </div>
+          </article>
+        </template>
+      </div>
+    </section>
+
+    <!-- Optional Links (auto-hidden by js/site.js when empty) -->
+    <section class="home-section home-section--links" id="links" data-section aria-labelledby="links-heading">
+      <div class="container">
+        <div class="links-strip parchment-frame parchment-frame--padded">
+          <h2 class="scribe-title links-strip__heading" id="links-heading">קישורים</h2>
+          <ul class="links-list" data-list="link"></ul>
+        </div>
+
+        <template data-tpl="link">
+          <li class="links-list__item">
+            <a class="btn btn--secondary links-list__btn"></a>
+          </li>
+        </template>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img class="site-brand__icon" src="assets/img/logo-240.webp" width="240" height="164" alt="">
+        <div>
+          <p class="site-footer__title">עלילות דרור</p>
+          <p class="site-footer__tagline" data-f="tagline"></p>
+        </div>
+      </div>
+
+      <div class="site-footer__navs">
+        <nav class="site-footer__nav" aria-label="ניווט תחתון">
+          <a class="site-footer__link" href="#episodes">פרקים</a>
+          <a class="site-footer__link" href="#about">על הסדרה</a>
+          <a class="site-footer__link" href="#characters">דמויות</a>
+          <a class="site-footer__link" href="#top">חזרה לראש העמוד</a>
+        </nav>
+
+        <nav class="site-footer__nav site-footer__nav--legal" aria-label="מידע משפטי">
+          <a class="site-footer__link" href="terms.html">תנאי רכישה</a>
+          <a class="site-footer__link" href="terms.html#cancel">ביטול עסקה</a>
+          <a class="site-footer__link" href="privacy.html">מדיניות פרטיות</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

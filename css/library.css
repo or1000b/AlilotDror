@@ -1,0 +1,622 @@
+/* ==========================================================================
+   עלילות דרור — My Episodes / Library Page (css/library.css)
+   Owned episodes shelf beside the account details box on desktop, stacked
+   cleanly on tablet and phone. Built on shared tokens & primitives from
+   css/style.css. All layout rules use CSS logical properties for RTL.
+   ========================================================================== */
+
+/* Seamless mirrored Jerusalem stone wall matching index.html & account.html,
+   with sticky-bottom footer */
+body {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  background-image: none;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--bg-page);
+  background-image:
+    linear-gradient(180deg, rgba(243, 233, 210, 0.58) 0%, rgba(232, 216, 185, 0.8) 100%),
+    var(--tex-stone);
+  background-size: 100% 100%, max(calc(100% + 3rem), 46rem) auto;
+  background-position: center top, -1.5rem top;
+  background-repeat: no-repeat, repeat-y;
+}
+
+body::before {
+  inset-inline-start: 0;
+  inline-size: calc(50% + 1px);
+}
+
+body::after {
+  inset-inline-end: 0;
+  inline-size: calc(50% + 1px);
+  transform: scaleX(-1);
+}
+
+.site-footer {
+  margin-block-start: auto;
+}
+
+/* Main shell
+   -------------------------------------------------------------------------- */
+.library-main {
+  flex: 1 0 auto;
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.library-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Page header plaque (scribal title + personal greeting)
+   -------------------------------------------------------------------------- */
+.library-head {
+  overflow: hidden;
+  background-image:
+    linear-gradient(180deg, rgba(250, 244, 230, 0.84) 0%, rgba(243, 233, 210, 0.78) 100%),
+    var(--tex-parchment);
+}
+
+.library-head__band {
+  block-size: 0.375rem;
+  background-size: 1.125rem 0.375rem;
+}
+
+.library-head__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  padding-block: clamp(1.125rem, 2.5vw, 1.625rem);
+  padding-inline: clamp(1.25rem, 3.5vw, 2.25rem);
+}
+
+.library-head__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.85rem + 1.6vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--color-ink);
+  padding-inline: 0.25rem;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 0.28em,
+    rgba(115, 79, 30, 0.36) 0.28em,
+    rgba(115, 79, 30, 0.36) calc(0.28em + 1px),
+    transparent calc(0.28em + 1px)
+  );
+  background-repeat: repeat-y;
+  background-size: 100% 1.38em;
+}
+
+.library-head__greeting {
+  font-size: var(--text-lead);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  overflow-wrap: break-word;
+  max-inline-size: 100%;
+}
+
+/* Two-column desktop layout: Episodes shelf (start) + Account sidebar (end)
+   -------------------------------------------------------------------------- */
+.library-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 62rem) {
+  .library-layout {
+    grid-template-columns: minmax(0, 1fr) 21.5rem;
+    gap: var(--space-8);
+  }
+}
+
+/* Owned episodes shelf
+   -------------------------------------------------------------------------- */
+.library-shelf {
+  min-inline-size: 0;
+}
+
+.owned-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.owned-grid:empty {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .owned-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Episode card on the shelf (shares visual DNA with index.html episode cards) */
+.owned-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-image:
+    linear-gradient(180deg, rgba(250, 244, 230, 0.82) 0%, rgba(243, 233, 210, 0.74) 100%),
+    var(--tex-parchment);
+}
+
+.owned-card__media {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background-color: var(--color-parchment-aged);
+  border-block-end: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.owned-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(250, 244, 230, 0.45);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.owned-card__cover {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Painted biblical covers matching index.html; explicit data-episode rules
+   ensure episodes 1, 2, 3 always match cover-ep01/02/03 even when owned alone */
+.owned-card__placeholder {
+  inline-size: 100%;
+  block-size: 100%;
+  background-color: var(--color-parchment-aged);
+  background-image: url("../assets/img/cover-ep01.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.owned-card:nth-child(3n + 2) .owned-card__placeholder {
+  background-image: url("../assets/img/cover-ep02.webp");
+}
+
+.owned-card:nth-child(3n) .owned-card__placeholder {
+  background-image: url("../assets/img/cover-ep03.webp");
+}
+
+.owned-card[data-episode="1"] .owned-card__placeholder {
+  background-image: url("../assets/img/cover-ep01.webp");
+}
+
+.owned-card[data-episode="2"] .owned-card__placeholder {
+  background-image: url("../assets/img/cover-ep02.webp");
+}
+
+.owned-card[data-episode="3"] .owned-card__placeholder {
+  background-image: url("../assets/img/cover-ep03.webp");
+}
+
+.owned-card.has-image .owned-card__placeholder {
+  display: none;
+}
+
+.owned-card__badges {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline: var(--space-3);
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.owned-card__seal {
+  gap: 0.3rem;
+  padding-block: 0.3rem;
+  padding-inline: 0.75rem;
+  background-color: rgba(250, 244, 230, 0.94);
+}
+
+.owned-card__seal-label {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-bronze);
+}
+
+.owned-card__seal-num {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.owned-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  padding-inline: var(--space-5);
+}
+
+.owned-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  line-height: var(--leading-heading);
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+
+.owned-card__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.owned-card__progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-block: 0.25rem;
+  padding-inline: 0.7rem;
+  background-color: var(--color-parchment-light);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-lapis);
+}
+
+.owned-card__bought {
+  margin-block-start: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.owned-card__actions {
+  margin-block-start: auto;
+  padding-block-start: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.owned-card__read {
+  font-weight: 700;
+}
+
+.owned-card__receipt {
+  color: var(--color-ink-muted);
+  border-color: var(--border-subtle);
+}
+
+/* Compact horizontal card on phones so episodes don't fill the whole screen */
+@media (max-width: 39.99rem) {
+  .owned-grid {
+    gap: var(--space-4);
+  }
+
+  .owned-card {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .owned-card__media {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: start;
+    inline-size: 6.5rem;
+    block-size: 9.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .owned-card__badges {
+    inset-block-start: var(--space-2);
+    inset-inline: var(--space-2);
+  }
+
+  .owned-card__seal {
+    gap: 0.2rem;
+    padding-block: 0.15rem;
+    padding-inline: 0.45rem;
+  }
+
+  .owned-card__seal-label {
+    font-size: 0.8125rem;
+  }
+
+  .owned-card__seal-num {
+    font-size: 1rem;
+  }
+
+  .owned-card__body {
+    display: contents;
+  }
+
+  .owned-card__title {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    min-inline-size: 0;
+    font-size: clamp(1.25rem, 1.15rem + 0.6vw, 1.45rem);
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+  }
+
+  .owned-card__meta {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    min-inline-size: 0;
+    gap: var(--space-1);
+  }
+
+  .owned-card__progress {
+    max-inline-size: 100%;
+    padding-block: 0.2rem;
+    padding-inline: 0.55rem;
+    font-size: var(--text-xs);
+  }
+
+  .owned-card__bought {
+    max-inline-size: 100%;
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  .owned-card__actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-block-start: var(--space-1);
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+}
+
+/* Single owned episode: horizontal folio plate on tablet & desktop so a
+   one-episode shelf feels composed and balanced, never empty or stretched */
+@media (min-width: 40rem) {
+  .owned-card:only-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: clamp(11.5rem, 23vw, 13.75rem) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .owned-card:only-child .owned-card__media {
+    min-block-size: 100%;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--border-strong);
+  }
+
+  .owned-card:only-child .owned-card__body {
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+    padding-inline: clamp(1.5rem, 3.2vw, 2.25rem);
+    gap: var(--space-5);
+  }
+
+  .owned-card:only-child .owned-card__title {
+    font-size: clamp(1.6rem, 1.35rem + 0.7vw, 2.05rem);
+  }
+
+  .owned-card:only-child .owned-card__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .owned-card:only-child .owned-card__read,
+  .owned-card:only-child .owned-card__receipt {
+    inline-size: auto;
+  }
+
+  .owned-card:only-child .owned-card__read {
+    min-inline-size: 11.5rem;
+  }
+}
+
+/* Empty shelf state
+   -------------------------------------------------------------------------- */
+.library-empty {
+  background-image:
+    linear-gradient(180deg, rgba(250, 244, 230, 0.84) 0%, rgba(243, 233, 210, 0.78) 100%),
+    var(--tex-parchment);
+}
+
+.library-empty__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  padding-inline: clamp(1.5rem, 4vw, 3rem);
+}
+
+.library-empty__text {
+  font-size: var(--text-lead);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.library-empty__rule {
+  max-inline-size: 14rem;
+  margin-block: 0;
+}
+
+/* Account box (sticky sidebar on desktop, balanced two-column ledger on tablet)
+   -------------------------------------------------------------------------- */
+.account-box {
+  overflow: hidden;
+  background-image:
+    linear-gradient(180deg, rgba(250, 244, 230, 0.86) 0%, rgba(243, 233, 210, 0.78) 100%),
+    var(--tex-parchment);
+}
+
+@media (min-width: 62rem) {
+  .account-box {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + var(--space-6));
+  }
+}
+
+.account-box__band {
+  block-size: 0.375rem;
+  background-size: 1.125rem 0.375rem;
+}
+
+.account-box__inner {
+  padding-block: clamp(1.375rem, 3vw, 1.875rem);
+  padding-inline: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.account-box__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.75rem + 0.8vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--color-ink);
+  padding-inline: 0.2rem;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 0.28em,
+    rgba(115, 79, 30, 0.34) 0.28em,
+    rgba(115, 79, 30, 0.34) calc(0.28em + 1px),
+    transparent calc(0.28em + 1px)
+  );
+  background-repeat: repeat-y;
+  background-size: 100% 1.38em;
+}
+
+.account-box__rule {
+  margin-block: var(--space-2) var(--space-5);
+}
+
+.account-box__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.account-box__email {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  background-color: var(--color-parchment-light);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.account-box__meta-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink-muted);
+}
+
+.account-box__email-value {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-align: right;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.account-box__footer {
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+/* Tablet refinement (~820px): keep the account box structured in two balanced
+   columns beneath the shelf so inputs never stretch full-width */
+@media (min-width: 44rem) and (max-width: 61.99rem) {
+  .account-box__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--space-4) var(--space-6);
+    align-items: start;
+  }
+
+  .account-box__form {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .account-box__email {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .account-box__footer {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+}
+
+/* Narrow phone spacing */
+@media (max-width: 30rem) {
+  .library-main {
+    padding-block: var(--space-5) var(--space-8);
+  }
+
+  .library-shell {
+    gap: var(--space-5);
+  }
+
+  .library-head__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    padding-inline: 1.125rem;
+  }
+
+  .owned-card {
+    padding: 0.875rem;
+    column-gap: 0.875rem;
+  }
+
+  .account-box__inner {
+    padding-inline: 1.125rem;
+  }
+}

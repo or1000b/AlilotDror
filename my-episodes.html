@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הפרקים שלי | עלילות דרור</title>
+  <meta name="description" content="הפרקים שנקנו ופרטי החשבון באתר עלילות דרור.">
+  <link rel="icon" type="image/png" href="assets/img/icon-256.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/library.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html">
+        <img class="site-brand__icon" src="assets/img/logo-240.webp" width="240" height="164" alt="">
+        <span class="site-brand__name">עלילות דרור</span>
+      </a>
+
+      <nav class="site-nav" aria-label="ניווט ראשי">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html#episodes">פרקים</a></li>
+          <li><a class="site-nav__link" href="index.html#about">על הסדרה</a></li>
+          <li><a class="site-nav__link" href="index.html#characters">דמויות</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="site-account" data-account-link href="account.html" aria-current="page">
+          <svg class="site-account__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20a7 7 0 0 1 14 0"/>
+          </svg>
+          <span data-account-label>כניסה</span>
+        </a>
+        <a class="site-admin-link" data-admin-link href="admin.html" hidden>ניהול</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="library-main" data-page="library">
+    <p class="load-error" data-load-error role="alert" hidden>האתר לא נטען כרגע. בדקו את החיבור לאינטרנט ורעננו את העמוד.</p>
+    <div class="container library-shell">
+
+      <header class="library-head parchment-frame">
+        <div class="woven-band woven-band--thin library-head__band" aria-hidden="true"></div>
+        <div class="library-head__inner">
+          <h1 class="library-head__title">הפרקים שלי</h1>
+          <p class="library-head__greeting" data-f="greeting"></p>
+        </div>
+      </header>
+
+      <div class="library-layout">
+        <section class="library-shelf" aria-label="הפרקים שנקנו">
+          <div class="owned-grid" data-list="owned"></div>
+
+          <template data-tpl="owned">
+            <article class="owned-card parchment-frame parchment-frame--interactive">
+              <div class="owned-card__media">
+                <img class="owned-card__cover" data-f="cover" hidden width="896" height="1344" alt="">
+                <div class="owned-card__placeholder" aria-hidden="true"></div>
+
+                <div class="owned-card__badges">
+                  <span class="seal-badge owned-card__seal">
+                    <span class="owned-card__seal-label">פרק</span>
+                    <span class="owned-card__seal-num" data-f="number"></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="owned-card__body">
+                <h2 class="owned-card__title" data-f="title"></h2>
+
+                <div class="owned-card__meta">
+                  <p class="owned-card__progress" data-f="progress"></p>
+                  <p class="owned-card__bought text-muted" data-f="bought"></p>
+                </div>
+
+                <div class="owned-card__actions">
+                  <a class="btn btn--primary btn--block owned-card__read" data-read>
+                    <span data-f="cta">קריאת הפרק</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 12H5"/>
+                      <path d="M11 6l-6 6 6 6"/>
+                    </svg>
+                  </a>
+                  <a class="btn btn--ghost btn--block owned-card__receipt" data-receipt>אישור רכישה</a>
+                </div>
+              </div>
+            </article>
+          </template>
+
+          <div class="library-empty parchment-frame" data-empty hidden>
+            <div class="library-empty__inner">
+              <p class="library-empty__text">עוד לא קניתם פרקים.</p>
+              <div class="bronze-rule library-empty__rule" aria-hidden="true">
+                <span class="bronze-rule__mark"></span>
+              </div>
+              <a class="btn btn--primary" href="index.html#episodes">לרשימת הפרקים</a>
+            </div>
+          </div>
+        </section>
+
+        <aside class="account-box parchment-frame" aria-labelledby="account-box-heading">
+          <div class="woven-band woven-band--thin account-box__band" aria-hidden="true"></div>
+          <div class="account-box__inner">
+            <h2 class="account-box__title" id="account-box-heading">פרטי החשבון</h2>
+            <div class="bronze-rule account-box__rule" aria-hidden="true">
+              <span class="bronze-rule__mark"></span>
+            </div>
+
+            <div class="account-box__content">
+              <div class="account-box__email">
+                <span class="account-box__meta-label">מייל</span>
+                <span class="account-box__email-value ltr-value" dir="ltr" data-f="email"></span>
+              </div>
+
+              <form class="form account-box__form" data-form="profile">
+                <p class="form-message" data-form-message role="status" hidden></p>
+
+                <div class="field">
+                  <label class="field__label" for="profile-name">שם תצוגה</label>
+                  <input class="field__input" id="profile-name" name="displayName" type="text" autocomplete="nickname" maxlength="60" required>
+                  <p class="field__error" data-error-for="displayName" hidden></p>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn btn--primary btn--block" type="submit">שמירה</button>
+                </div>
+              </form>
+
+              <div class="account-box__footer">
+                <button class="btn btn--secondary btn--block" type="button" data-sign-out>יציאה מהחשבון</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img class="site-brand__icon" src="assets/img/logo-240.webp" width="240" height="164" alt="">
+        <div>
+          <p class="site-footer__title">עלילות דרור</p>
+          <p class="site-footer__tagline" data-f="tagline"></p>
+        </div>
+      </div>
+
+      <div class="site-footer__navs">
+        <nav class="site-footer__nav" aria-label="ניווט תחתון">
+          <a class="site-footer__link" href="index.html#episodes">פרקים</a>
+          <a class="site-footer__link" href="index.html#about">על הסדרה</a>
+          <a class="site-footer__link" href="index.html#characters">דמויות</a>
+          <a class="site-footer__link" href="#top">חזרה לראש העמוד</a>
+        </nav>
+
+        <nav class="site-footer__nav site-footer__nav--legal" aria-label="מידע משפטי">
+          <a class="site-footer__link" href="terms.html">תנאי רכישה</a>
+          <a class="site-footer__link" href="terms.html#cancel">ביטול עסקה</a>
+          <a class="site-footer__link" href="privacy.html">מדיניות פרטיות</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

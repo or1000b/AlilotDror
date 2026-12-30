@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ניהול | עלילות דרור</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/img/icon-256.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html">
+        <img class="site-brand__icon" src="assets/img/logo-240.webp" width="240" height="164" alt="">
+        <span class="site-brand__name">עלילות דרור</span>
+      </a>
+
+      <nav class="site-nav" aria-label="ניווט ראשי">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html#episodes">פרקים</a></li>
+          <li><a class="site-nav__link" href="index.html#about">על הסדרה</a></li>
+          <li><a class="site-nav__link" href="index.html#characters">דמויות</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="site-account" data-account-link href="account.html">
+          <svg class="site-account__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20a7 7 0 0 1 14 0"/>
+          </svg>
+          <span data-account-label>כניסה</span>
+        </a>
+        <a class="site-admin-link" data-admin-link href="admin.html" aria-current="page" hidden>ניהול</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="admin-main" data-page="admin">
+    <p class="load-error" data-load-error role="alert" hidden>האתר לא נטען כרגע. בדקו את החיבור לאינטרנט ורעננו את העמוד.</p>
+
+    <div class="container admin-shell">
+      <!-- Access denied view -->
+      <section class="admin-denied parchment-frame" data-view="denied" aria-labelledby="denied-heading" hidden>
+        <div class="woven-band woven-band--thin admin-card__band" aria-hidden="true"></div>
+        <div class="admin-denied__inner">
+          <h1 class="admin-denied__title" id="denied-heading">אין הרשאה</h1>
+          <div class="bronze-rule admin-denied__rule" aria-hidden="true">
+            <span class="bronze-rule__mark"></span>
+          </div>
+          <p class="admin-denied__text">העמוד הזה פתוח רק למנהל האתר.</p>
+          <a class="btn btn--primary" href="index.html">לעמוד הבית</a>
+        </div>
+      </section>
+
+      <!-- Management workspace -->
+      <section class="admin-panel" data-view="panel" aria-labelledby="admin-heading" hidden>
+        <header class="admin-head parchment-frame">
+          <div class="woven-band woven-band--thin admin-card__band" aria-hidden="true"></div>
+          <div class="admin-head__inner">
+            <h1 class="admin-head__title" id="admin-heading">ניהול האתר</h1>
+
+            <nav class="admin-tabs" aria-label="ניהול">
+              <a class="admin-tab" data-tab="episodes" href="#episodes">פרקים</a>
+              <a class="admin-tab" data-tab="characters" href="#characters">דמויות</a>
+              <a class="admin-tab" data-tab="site" href="#site">טקסטים וקישורים</a>
+              <a class="admin-tab" data-tab="users" href="#users">משתמשים</a>
+            </nav>
+          </div>
+        </header>
+
+        <p class="admin-message" data-admin-message role="status" hidden></p>
+
+        <!-- 1. Episodes list -->
+        <div class="admin-section" data-panel="episodes" hidden>
+          <div class="admin-bar">
+            <h2 class="admin-bar__title">פרקים</h2>
+            <button class="btn btn--primary" type="button" data-new-episode>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+              </svg>
+              <span>פרק חדש</span>
+            </button>
+          </div>
+
+          <div class="admin-list" data-list="admin-episode"></div>
+
+          <template data-tpl="admin-episode">
+            <article class="admin-ep-row parchment-frame">
+              <div class="admin-ep-row__thumb">
+                <img class="admin-ep-row__cover" data-f="cover" hidden alt="">
+                <div class="admin-ep-row__placeholder" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="3" width="16" height="18" rx="1.5"/>
+                    <path d="M8 9h8"/>
+                    <path d="M8 13h5"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="admin-ep-row__main">
+                <div class="admin-ep-row__top">
+                  <span class="admin-ep-row__num">פרק <span data-f="number"></span></span>
+                  <h3 class="admin-ep-row__title" data-f="title"></h3>
+                </div>
+
+                <div class="admin-ep-row__meta">
+                  <span class="admin-status" data-f="status"></span>
+                  <span class="admin-ep-row__detail" data-f="price"></span>
+                  <span class="admin-ep-row__detail" data-f="pages"></span>
+                  <span class="admin-ep-row__views">
+                    <svg class="admin-ep-row__views-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <span data-f="views"></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="admin-row-actions">
+                <button class="btn btn--secondary btn--sm" type="button" data-edit>עריכה</button>
+                <button class="btn btn--danger-ghost btn--sm" type="button" data-delete>מחיקה</button>
+              </div>
+            </article>
+          </template>
+
+          <p class="admin-empty parchment-frame" data-empty="episodes" hidden>עוד אין פרקים.</p>
+        </div>
+
+        <!-- 2. Episode editor & pages -->
+        <div class="admin-section" data-panel="episode" hidden>
+          <div class="admin-bar">
+            <h2 class="admin-bar__title" data-f="episodeHeading"></h2>
+            <button class="btn btn--ghost btn--sm admin-back" type="button" data-close>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="M13 6l6 6-6 6"/>
+              </svg>
+              <span>חזרה לרשימה</span>
+            </button>
+          </div>
+
+          <div class="admin-card parchment-frame">
+            <form class="form admin-form" data-form="episode">
+              <div class="admin-form__grid admin-form__grid--episode">
+                <div class="field">
+                  <label class="field__label" for="ep-number">מספר הפרק</label>
+                  <input class="field__input" id="ep-number" name="number" type="number" min="1" step="1" required>
+                  <p class="field__error" data-error-for="number" hidden></p>
+                </div>
+
+                <div class="field admin-form__span-wide">
+                  <label class="field__label" for="ep-title">שם הפרק</label>
+                  <input class="field__input" id="ep-title" name="title" type="text" required>
+                  <p class="field__error" data-error-for="title" hidden></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ep-summary">תקציר</label>
+                <textarea class="field__input field__textarea" id="ep-summary" name="summary" rows="3"></textarea>
+                <p class="field__error" data-error-for="summary" hidden></p>
+              </div>
+
+              <div class="admin-form__grid">
+                <div class="field">
+                  <label class="field__label" for="ep-price">מחיר בשקלים</label>
+                  <input class="field__input" id="ep-price" name="price" type="number" min="0" step="0.01" value="0">
+                  <p class="field__hint">0 = חינם</p>
+                  <p class="field__error" data-error-for="price" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="ep-status">מצב</label>
+                  <select class="field__input field__select" id="ep-status" name="status">
+                    <option value="draft">טיוטה, רק אתם רואים</option>
+                    <option value="soon">בקרוב, בלי עמודים</option>
+                    <option value="published">פורסם, פתוח לקוראים</option>
+                  </select>
+                  <p class="field__error" data-error-for="status" hidden></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="ep-cover">תמונת שער</label>
+                <div class="admin-media-input">
+                  <img class="admin-media-preview admin-media-preview--cover" data-f="episodeCover" hidden alt="תמונת השער הנוכחית">
+                  <div class="admin-media-input__control">
+                    <input class="field__input field__file" id="ep-cover" name="cover" type="file" accept="image/webp,image/jpeg,image/png">
+                    <p class="field__hint">לא חובה. תמונה לאורך, עד 10 מגה.</p>
+                    <p class="field__error" data-error-for="cover" hidden></p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="form-message" data-form-message role="status" hidden></p>
+
+              <div class="form-actions">
+                <button class="btn btn--primary" type="submit">שמירת הפרק</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-card admin-pages parchment-frame" data-pages hidden>
+            <div class="admin-pages__head">
+              <h3 class="admin-pages__title">עמודי הפרק</h3>
+            </div>
+
+            <div class="admin-upload">
+              <input class="sr-only admin-upload__input" id="episode-upload-pages" type="file" multiple data-upload-pages accept="image/webp,image/jpeg,image/png">
+              <label class="admin-upload__drop" for="episode-upload-pages">
+                <svg class="admin-upload__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 16V4"/>
+                  <path d="M7 9l5-5 5 5"/>
+                  <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>
+                </svg>
+                <span class="admin-upload__label">העלאת עמודים</span>
+              </label>
+              <p class="field__hint">אפשר לבחור כמה קבצים יחד. הסדר נקבע לפי שם הקובץ: 1, 2, 3. עד 10 מגה לעמוד.</p>
+              <p class="form-message admin-upload__message" data-upload-message role="status" hidden></p>
+            </div>
+
+            <div class="admin-pages-grid" data-list="admin-page"></div>
+
+            <template data-tpl="admin-page">
+              <article class="admin-page-card">
+                <div class="admin-page-card__media">
+                  <img class="admin-page-card__img" data-f="image" hidden alt="">
+                </div>
+                <div class="admin-page-card__bar">
+                  <span class="admin-page-card__num" data-f="number"></span>
+                  <div class="admin-page-card__controls">
+                    <button class="btn btn--ghost btn--icon admin-page-card__btn" type="button" data-move="-1" aria-label="להקדים את העמוד">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/>
+                        <path d="M13 6l6 6-6 6"/>
+                      </svg>
+                    </button>
+                    <button class="btn btn--ghost btn--icon admin-page-card__btn" type="button" data-move="1" aria-label="לאחר את העמוד">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 12H5"/>
+                        <path d="M11 6l-6 6 6 6"/>
+                      </svg>
+                    </button>
+                    <button class="btn btn--danger-ghost btn--icon admin-page-card__btn admin-page-card__remove" type="button" data-remove aria-label="מחיקת העמוד">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 6h18"/>
+                        <path d="M8 6V4h8v2"/>
+                        <path d="M19 6l-1 14H6L5 6"/>
+                        <path d="M10 11v6"/>
+                        <path d="M14 11v6"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </template>
+
+            <p class="admin-empty admin-empty--inline" data-empty="pages" hidden>עוד אין עמודים בפרק.</p>
+          </div>
+        </div>
+
+        <!-- 3. Characters list -->
+        <div class="admin-section" data-panel="characters" hidden>
+          <div class="admin-bar">
+            <h2 class="admin-bar__title">דמויות</h2>
+            <button class="btn btn--primary" type="button" data-new-character>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+              </svg>
+              <span>דמות חדשה</span>
+            </button>
+          </div>
+
+          <div class="admin-list" data-list="admin-character"></div>
+
+          <template data-tpl="admin-character">
+            <article class="admin-char-row parchment-frame">
+              <div class="admin-char-row__thumb">
+                <img class="admin-char-row__img" data-f="image" hidden alt="">
+                <div class="admin-char-row__placeholder" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="1.5"/>
+                    <path d="M8 16l3-3 2 2 3-4 2 3"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="admin-char-row__main">
+                <h3 class="admin-char-row__name" data-f="name"></h3>
+                <p class="admin-char-row__role" data-f="role"></p>
+              </div>
+
+              <div class="admin-char-row__controls">
+                <div class="admin-move-group">
+                  <button class="btn btn--ghost btn--icon" type="button" data-move="-1" aria-label="להעלות ברשימה">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 19V5"/>
+                      <path d="M6 11l6-6 6 6"/>
+                    </svg>
+                  </button>
+                  <button class="btn btn--ghost btn--icon" type="button" data-move="1" aria-label="להוריד ברשימה">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 5v14"/>
+                      <path d="M6 13l6 6 6-6"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="admin-row-actions">
+                  <button class="btn btn--secondary btn--sm" type="button" data-edit>עריכה</button>
+                  <button class="btn btn--danger-ghost btn--sm" type="button" data-delete>מחיקה</button>
+                </div>
+              </div>
+            </article>
+          </template>
+
+          <p class="admin-empty parchment-frame" data-empty="characters" hidden>עוד אין דמויות.</p>
+        </div>
+
+        <!-- 4. Character editor -->
+        <div class="admin-section" data-panel="character" hidden>
+          <div class="admin-bar">
+            <h2 class="admin-bar__title" data-f="characterHeading"></h2>
+            <button class="btn btn--ghost btn--sm admin-back" type="button" data-close>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="M13 6l6 6-6 6"/>
+              </svg>
+              <span>חזרה לרשימה</span>
+            </button>
+          </div>
+
+          <div class="admin-card parchment-frame">
+            <form class="form admin-form" data-form="character">
+              <div class="admin-form__grid">
+                <div class="field">
+                  <label class="field__label" for="char-name">שם</label>
+                  <input class="field__input" id="char-name" name="characterName" type="text" required>
+                  <p class="field__error" data-error-for="characterName" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="char-role">תפקיד בסיפור</label>
+                  <input class="field__input" id="char-role" name="role" type="text">
+                  <p class="field__error" data-error-for="role" hidden></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="char-desc">תיאור</label>
+                <textarea class="field__input field__textarea" id="char-desc" name="description" rows="4"></textarea>
+                <p class="field__error" data-error-for="description" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="char-image">תמונה</label>
+                <div class="admin-media-input">
+                  <img class="admin-media-preview admin-media-preview--square" data-f="characterImage" hidden alt="תמונת הדמות הנוכחית">
+                  <div class="admin-media-input__control">
+                    <input class="field__input field__file" id="char-image" name="image" type="file" accept="image/webp,image/jpeg,image/png">
+                    <p class="field__hint">עד 10 מגה.</p>
+                    <p class="field__error" data-error-for="image" hidden></p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="form-message" data-form-message role="status" hidden></p>
+
+              <div class="form-actions">
+                <button class="btn btn--primary" type="submit">שמירת הדמות</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 5. Site texts & links -->
+        <div class="admin-section" data-panel="site" hidden>
+          <div class="admin-bar">
+            <h2 class="admin-bar__title">טקסטים וקישורים</h2>
+          </div>
+
+          <div class="admin-card parchment-frame">
+            <form class="form admin-form" data-form="site">
+              <div class="field">
+                <label class="field__label" for="site-tagline">משפט הפתיחה</label>
+                <input class="field__input" id="site-tagline" name="tagline" type="text">
+                <p class="field__error" data-error-for="tagline" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="site-about-series">על הסדרה</label>
+                <textarea class="field__input field__textarea" id="site-about-series" name="aboutSeries" rows="5"></textarea>
+                <p class="field__error" data-error-for="aboutSeries" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="site-about-creators">על היוצרים</label>
+                <textarea class="field__input field__textarea" id="site-about-creators" name="aboutCreators" rows="4"></textarea>
+                <p class="field__hint">שורה ריקה מתחילה פסקה חדשה.</p>
+                <p class="field__error" data-error-for="aboutCreators" hidden></p>
+              </div>
+
+              <fieldset class="form-fieldset">
+                <legend class="form-fieldset__legend">פרטי העסק</legend>
+                <p class="field__hint form-fieldset__hint">מופיעים באישור הרכישה, בתנאי הרכישה ובמדיניות הפרטיות.</p>
+
+                <div class="admin-form__grid">
+                  <div class="field">
+                    <label class="field__label" for="biz-name">שם העסק</label>
+                    <input class="field__input" id="biz-name" name="businessName" type="text">
+                    <p class="field__error" data-error-for="businessName" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="biz-tax">מספר עוסק</label>
+                    <input class="field__input" id="biz-tax" name="businessTaxId" type="text">
+                    <p class="field__error" data-error-for="businessTaxId" hidden></p>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="biz-address">כתובת</label>
+                  <input class="field__input" id="biz-address" name="businessAddress" type="text">
+                  <p class="field__error" data-error-for="businessAddress" hidden></p>
+                </div>
+
+                <div class="admin-form__grid">
+                  <div class="field">
+                    <label class="field__label" for="biz-email">מייל לפניות</label>
+                    <input class="field__input" id="biz-email" name="businessEmail" type="text" dir="ltr">
+                    <p class="field__error" data-error-for="businessEmail" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="biz-phone">טלפון</label>
+                    <input class="field__input" id="biz-phone" name="businessPhone" type="text" dir="ltr">
+                    <p class="field__error" data-error-for="businessPhone" hidden></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <p class="form-message" data-form-message role="status" hidden></p>
+
+              <div class="form-actions">
+                <button class="btn btn--primary" type="submit">שמירת הטקסטים</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-card parchment-frame">
+            <form class="form admin-form" data-form="links">
+              <div class="admin-subhead">
+                <h3 class="admin-subhead__title">קישורים</h3>
+                <p class="field__hint">קישור בלי כתובת לא מוצג באתר.</p>
+              </div>
+
+              <div class="admin-links-list" data-list="admin-link"></div>
+
+              <template data-tpl="admin-link">
+                <div class="admin-link-row">
+                  <label class="admin-link-row__field">
+                    <span class="field__label">שם</span>
+                    <input class="field__input" type="text" data-link-label>
+                  </label>
+                  <label class="admin-link-row__field admin-link-row__field--url">
+                    <span class="field__label">כתובת</span>
+                    <input class="field__input" type="text" dir="ltr" data-link-url>
+                  </label>
+                  <button class="btn btn--danger-ghost btn--sm admin-link-row__remove" type="button" data-remove>הסרה</button>
+                </div>
+              </template>
+
+              <div class="admin-links-add">
+                <button class="btn btn--secondary btn--sm" type="button" data-add-link>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14"/>
+                    <path d="M5 12h14"/>
+                  </svg>
+                  <span>קישור נוסף</span>
+                </button>
+              </div>
+
+              <p class="form-message" data-form-message role="status" hidden></p>
+
+              <div class="form-actions">
+                <button class="btn btn--primary" type="submit">שמירת הקישורים</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 6. Users list -->
+        <div class="admin-section" data-panel="users" hidden>
+          <div class="admin-bar">
+            <h2 class="admin-bar__title">משתמשים</h2>
+          </div>
+
+          <div class="admin-card admin-search-card parchment-frame">
+            <div class="field admin-search">
+              <label class="field__label" for="admin-user-search">חיפוש לפי שם או מייל</label>
+              <input class="field__input" id="admin-user-search" type="search" data-user-search>
+            </div>
+          </div>
+
+          <div class="admin-list" data-list="admin-user"></div>
+
+          <template data-tpl="admin-user">
+            <article class="admin-user-row parchment-frame">
+              <div class="admin-user-row__main">
+                <div class="admin-user-row__head">
+                  <h3 class="admin-user-row__name" data-f="name"></h3>
+                  <div class="admin-user-row__badges">
+                    <span class="admin-role-badge" data-f="role"></span>
+                    <span class="admin-state-badge" data-f="state"></span>
+                  </div>
+                </div>
+
+                <p class="admin-user-row__email"><span class="ltr-value" dir="ltr" data-f="email"></span></p>
+
+                <div class="admin-user-row__meta">
+                  <span data-f="joined"></span>
+                  <span data-f="bought"></span>
+                </div>
+              </div>
+
+              <div class="admin-row-actions admin-user-row__actions">
+                <button class="btn btn--secondary btn--sm" type="button" data-block><span data-f="block"></span></button>
+                <button class="btn btn--danger-ghost btn--sm" type="button" data-delete>מחיקה</button>
+              </div>
+            </article>
+          </template>
+
+          <p class="admin-empty parchment-frame" data-empty="users" hidden>לא נמצאו משתמשים.</p>
+        </div>
+      </section>
+    </div>
+
+    <dialog class="admin-dialog parchment-frame" data-confirm aria-labelledby="confirm-title">
+      <form class="admin-dialog__form" method="dialog">
+        <div class="woven-band woven-band--thin admin-card__band" aria-hidden="true"></div>
+        <div class="admin-dialog__inner">
+          <h2 class="admin-dialog__title" id="confirm-title" data-f="confirmTitle"></h2>
+          <p class="admin-dialog__text" data-f="confirmText"></p>
+          <div class="admin-dialog__actions">
+            <button class="btn btn--secondary" value="no" autofocus>ביטול</button>
+            <button class="btn btn--danger" value="yes"><span data-f="confirmYes"></span></button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img class="site-brand__icon" src="assets/img/logo-240.webp" width="240" height="164" alt="">
+        <div>
+          <p class="site-footer__title">עלילות דרור</p>
+          <p class="site-footer__tagline" data-f="tagline"></p>
+        </div>
+      </div>
+
+      <div class="site-footer__navs">
+        <nav class="site-footer__nav" aria-label="ניווט תחתון">
+          <a class="site-footer__link" href="index.html#episodes">פרקים</a>
+          <a class="site-footer__link" href="index.html#about">על הסדרה</a>
+          <a class="site-footer__link" href="index.html#characters">דמויות</a>
+          <a class="site-footer__link" href="#top">חזרה לראש העמוד</a>
+        </nav>
+
+        <nav class="site-footer__nav site-footer__nav--legal" aria-label="מידע משפטי">
+          <a class="site-footer__link" href="terms.html">תנאי רכישה</a>
+          <a class="site-footer__link" href="terms.html#cancel">ביטול עסקה</a>
+          <a class="site-footer__link" href="privacy.html">מדיניות פרטיות</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

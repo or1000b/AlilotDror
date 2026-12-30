@@ -1,0 +1,815 @@
+/* ==========================================================================
+   עלילות דרור — Home Page (css/home.css, Biblical Israel Edition)
+   Built on shared tokens & primitives from css/style.css.
+   All layout rules use CSS logical properties for RTL (<html lang="he" dir="rtl">).
+   ========================================================================== */
+
+/* 0. Seamless Mirrored Jerusalem Stone Wall & Comfortable Hebrew UI Weights
+   -------------------------------------------------------------------------- */
+body {
+  position: relative;
+  z-index: 0;
+  background-image: none;
+}
+
+/* Two mirrored halves meet seamlessly along the page midline with the image's
+   outer pale margins cropped off, eliminating vertical tile joins from 360px
+   to 1920px while keeping natural dressed-ashlar scale. */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--bg-page);
+  background-image:
+    linear-gradient(180deg, rgba(243, 233, 210, 0.55) 0%, rgba(232, 216, 185, 0.78) 100%),
+    var(--tex-stone);
+  background-size: 100% 100%, max(calc(100% + 3rem), 46rem) auto;
+  background-position: center top, -1.5rem top;
+  background-repeat: no-repeat, repeat-y;
+}
+
+body::before {
+  inset-inline-start: 0;
+  inline-size: calc(50% + 1px);
+}
+
+body::after {
+  inset-inline-end: 0;
+  inline-size: calc(50% + 1px);
+  transform: scaleX(-1);
+}
+
+/* Raise Frank Ruhl Libre interface weights moderately for crisp Hebrew reading */
+.site-nav__link {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.btn {
+  font-weight: 700;
+}
+
+.site-nav__cta {
+  font-size: var(--text-sm);
+}
+
+.site-footer__tagline {
+  font-weight: 500;
+}
+
+.site-footer__link {
+  font-weight: 600;
+}
+
+/* 1. Hero: Painted Terrace Stage & Dark Limestone Ledge
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-block: clamp(0.5rem, 1vh, 0.875rem) var(--space-8);
+}
+
+.hero__shell {
+  inline-size: min(
+    100% - 2 * clamp(0.75rem, 2.2vw, 2rem),
+    90rem,
+    max(36rem, calc((100vh - 11.5rem) * 2.02))
+  );
+  inline-size: min(
+    100% - 2 * clamp(0.75rem, 2.2vw, 2rem),
+    90rem,
+    max(36rem, calc((100dvh - 11.5rem) * 2.02))
+  );
+  margin-inline: auto;
+  background-color: var(--color-umber-surface);
+  border: 1px solid var(--color-stone-mortar);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-deep);
+  overflow: hidden;
+}
+
+.hero-stage {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  max-block-size: max(18rem, calc(100vh - 11.5rem));
+  max-block-size: max(18rem, calc(100dvh - 11.5rem));
+  background-color: var(--color-parchment);
+  overflow: hidden;
+}
+
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(250, 244, 230, 0.34);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero-stage__art {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+}
+
+/* Logo floats whole and large in the open golden sky (y: 2.5%..49%), cleanly
+   between the draped arches and above the walled city skyline (y >= 52.5%). */
+.hero-stage__masthead {
+  position: absolute;
+  inset-block-start: 2.5%;
+  inset-inline: 0;
+  block-size: 46.5%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: clamp(1rem, 8vw, 6rem);
+  pointer-events: none;
+}
+
+.hero-stage__title {
+  block-size: 100%;
+  margin: 0;
+  line-height: 0;
+}
+
+.hero-stage__logo {
+  inline-size: auto;
+  block-size: 100%;
+  max-inline-size: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(35, 25, 18, 0.22));
+}
+
+/* Dark Limestone Umber caption & action ledge below the terrace balustrade */
+.hero-ledge {
+  position: relative;
+  background-color: var(--color-umber-surface);
+  color: var(--color-ink-on-dark);
+  border-block-start: 2px solid var(--color-gold);
+  box-shadow: inset 0 1px 0 rgba(250, 244, 230, 0.14);
+}
+
+.hero-ledge__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-block: 0.875rem;
+  padding-inline: clamp(1rem, 3vw, 2.25rem);
+}
+
+.hero-ledge__tagline {
+  font-weight: 600;
+  color: var(--color-ink-on-dark);
+}
+
+.hero-ledge__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.hero-ledge__cta {
+  padding-inline: var(--space-6);
+}
+
+/* Override [data-surface="dark"] a (0,1,1) so hero CTA inks retain AAA contrast */
+.hero-ledge a.btn--primary,
+.hero-ledge a.btn--primary:hover {
+  color: var(--color-ink);
+}
+
+.hero-ledge a.btn--on-dark {
+  color: var(--color-ink-on-dark);
+}
+
+.hero-ledge a.btn--on-dark:hover {
+  color: var(--color-parchment-light);
+}
+
+/* 2. Section Rhythm & Ruled Parchment STaM Headings
+   -------------------------------------------------------------------------- */
+.home-section {
+  padding-block: clamp(2.75rem, 5.5vw, 4.5rem);
+}
+
+.home-section--episodes {
+  padding-block-start: var(--space-4);
+}
+
+.home-section--characters {
+  padding-block-end: var(--space-6);
+}
+
+.home-section--links {
+  padding-block: var(--space-4) var(--space-6);
+}
+
+/* Heading lockup: ruled parchment cartouche paired with a woven textile band */
+.scribe-banner {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-5);
+  margin-block-end: var(--space-8);
+}
+
+.scribe-plaque {
+  position: relative;
+  flex: 0 1 auto;
+  padding-block: 0.3rem 0.2rem;
+  padding-inline: clamp(1.45rem, 3.2vw, 2.5rem);
+  overflow: hidden;
+}
+
+/* Dry-point vertical sirtut margin lines at start and end of the parchment plaque */
+.scribe-plaque::before,
+.scribe-plaque::after {
+  content: "";
+  position: absolute;
+  inset-block: 0.35rem;
+  inline-size: 3px;
+  border-inline-start: 1px solid rgba(115, 79, 30, 0.28);
+  border-inline-end: 1px solid rgba(115, 79, 30, 0.14);
+  pointer-events: none;
+}
+
+.scribe-plaque::before {
+  inset-inline-start: 0.55rem;
+}
+
+.scribe-plaque::after {
+  inset-inline-end: 0.55rem;
+}
+
+/* Shlomo Stam title sized generously so tagin stay crisp and unmistakable,
+   hanging cleanly beneath a single dry-point sirtut top guide line */
+.scribe-title {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 2.2rem + 3vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.44;
+  color: var(--color-ink);
+  padding-inline: 0.35rem;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 0.29em,
+    rgba(115, 79, 30, 0.42) 0.29em,
+    rgba(115, 79, 30, 0.42) calc(0.29em + 1px),
+    transparent calc(0.29em + 1px)
+  );
+  background-repeat: repeat-y;
+  background-size: 100% 1.44em;
+}
+
+.scribe-banner__band {
+  flex: 1 1 8rem;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-subtle);
+}
+
+/* 3. Episodes Grid & Illuminated Parchment Cards
+   -------------------------------------------------------------------------- */
+.episodes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.episode-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.episode-card.is-soon:hover {
+  transform: none;
+  border-color: var(--border-strong);
+  box-shadow:
+    inset 0 0 0 4px rgba(250, 244, 230, 0.5),
+    inset 0 0 0 5px rgba(115, 79, 30, 0.16),
+    var(--shadow-card);
+}
+
+.episode-card__media {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background-color: var(--color-parchment-aged);
+  border-block-end: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.episode-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(250, 244, 230, 0.45);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.episode-card__cover {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Rotate the three painted covers across all episodes (works for 3 or 30+) */
+.episode-card__placeholder {
+  inline-size: 100%;
+  block-size: 100%;
+  background-color: var(--color-parchment-aged);
+  background-image: url("../assets/img/cover-ep01.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.episode-card:nth-child(3n + 2) .episode-card__placeholder {
+  background-image: url("../assets/img/cover-ep02.webp");
+}
+
+.episode-card:nth-child(3n) .episode-card__placeholder {
+  background-image: url("../assets/img/cover-ep03.webp");
+}
+
+/* Hide painted fallback when a custom cover image exists */
+.episode-card.has-image .episode-card__placeholder {
+  display: none;
+}
+
+.episode-card.is-soon .episode-card__placeholder {
+  filter: saturate(0.84) contrast(0.96);
+}
+
+/* Episode number seal & availability badge resting in the calm open upper sky */
+.episode-card__badges {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline: var(--space-3);
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.episode-card__seal {
+  gap: 0.3rem;
+  padding-block: 0.3rem;
+  padding-inline: 0.75rem;
+  background-color: rgba(250, 244, 230, 0.94);
+}
+
+.episode-card__seal-label {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-bronze);
+}
+
+.episode-card__seal-num {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.episode-card__status {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  padding-block: 0.3rem;
+  padding-inline: 0.75rem;
+}
+
+.episode-card.is-soon .episode-card__status {
+  color: var(--color-ink-muted);
+  background-color: rgba(235, 221, 192, 0.94);
+  border-color: var(--color-stone-mortar);
+  box-shadow: var(--shadow-subtle);
+}
+
+.episode-card.is-for-sale {
+  border-color: rgba(115, 79, 30, 0.56);
+}
+
+.episode-card.is-for-sale .episode-card__status {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding-block: 0.34rem;
+  padding-inline: 0.85rem;
+  color: var(--color-ink);
+  background-color: var(--color-gold-cta);
+  border-color: var(--color-bronze);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 244, 230, 0.45),
+    var(--shadow-card);
+}
+
+.episode-card.is-owned .episode-card__status {
+  gap: 0.35rem;
+  color: var(--color-parchment-light);
+  background-color: var(--color-lapis);
+  border-color: var(--color-gold);
+  box-shadow:
+    inset 0 0 0 1px rgba(226, 184, 93, 0.28),
+    var(--shadow-subtle);
+}
+
+.episode-card.is-owned .episode-card__status::before {
+  content: "";
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  flex-shrink: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e2b85d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8.4 L6.5 11.7 L12.8 4.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.episode-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  padding-inline: var(--space-5);
+}
+
+.episode-card__title {
+  color: var(--color-ink);
+}
+
+.episode-card__summary {
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.68;
+}
+
+.episode-card__footer {
+  margin-block-start: auto;
+  padding-block-start: var(--space-2);
+}
+
+.episode-card__cta-avail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.episode-card__cta-soon {
+  display: none;
+}
+
+.episode-card.is-soon .episode-card__cta-avail {
+  display: none;
+}
+
+.episode-card.is-soon .episode-card__cta-soon {
+  display: inline;
+}
+
+.episode-card.is-for-sale .episode-card__cta {
+  background-color: var(--color-purple);
+  color: var(--color-parchment-light);
+  border-color: var(--color-gold);
+}
+
+.episode-card.is-for-sale .episode-card__cta:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--color-purple-deep);
+  color: var(--color-parchment-light);
+  border-color: var(--color-gold-bright);
+}
+
+.episode-card.is-soon .episode-card__cta {
+  background-color: var(--color-parchment-aged);
+  color: var(--color-ink-muted);
+  border-color: var(--color-stone-mortar);
+  opacity: 1;
+}
+
+/* 4. About Section: Calm Warm Aged-Linen Band & Scribe's Parchment Folio
+   -------------------------------------------------------------------------- */
+.home-section--about {
+  position: relative;
+  padding-block: clamp(3.5rem, 6.5vw, 5.25rem);
+  background-color: #dec9a2;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(213, 188, 142, 0.72) 0%,
+      rgba(235, 221, 192, 0.62) 50%,
+      rgba(213, 188, 142, 0.76) 100%
+    ),
+    var(--tex-parchment);
+  background-size: 100% 100%, 30rem 30rem;
+  background-repeat: no-repeat, repeat;
+  border-block-start: 1px solid var(--color-bronze);
+  border-block-end: 1px solid var(--color-bronze);
+  box-shadow:
+    inset 0 18px 28px -20px rgba(35, 25, 18, 0.24),
+    inset 0 -18px 28px -20px rgba(35, 25, 18, 0.22);
+}
+
+.home-section--about::before,
+.home-section--about::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  block-size: 0.375rem;
+  background-color: var(--color-purple);
+  background-image: var(--pattern-woven-thin);
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 1.125rem 0.375rem;
+  pointer-events: none;
+}
+
+.home-section--about::before {
+  inset-block-start: 0;
+}
+
+.home-section--about::after {
+  inset-block-end: 0;
+}
+
+.about-folio {
+  max-inline-size: var(--container-narrow);
+  margin-inline: auto;
+  background-image:
+    linear-gradient(180deg, rgba(250, 244, 230, 0.86) 0%, rgba(243, 233, 210, 0.78) 100%),
+    var(--tex-parchment);
+  box-shadow:
+    inset 0 0 0 4px rgba(250, 244, 230, 0.65),
+    inset 0 0 0 5px rgba(115, 79, 30, 0.2),
+    var(--shadow-lifted);
+}
+
+.about-folio__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-block-end: var(--space-4);
+}
+
+.about-folio__heading {
+  inline-size: 100%;
+}
+
+.about-folio__rule {
+  margin-block: var(--space-3) var(--space-2);
+}
+
+.about-copy {
+  max-inline-size: 62ch;
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+}
+
+.about-copy__p {
+  font-size: inherit;
+  font-weight: 500;
+  line-height: inherit;
+  color: var(--color-ink);
+}
+
+.about-copy__p + .about-copy__p {
+  margin-block-start: 1.72em;
+}
+
+/* 5. Characters Section: Carved Limestone Niche & Parchment Plaques
+   -------------------------------------------------------------------------- */
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.character-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.character-card__portrait {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-stone-light);
+  border-block-end: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.character-card__img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.character-card__empty {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.character-card__empty-art {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.character-card__empty-tag {
+  position: absolute;
+  inset-block-end: var(--space-3);
+  inset-inline-start: var(--space-3);
+  padding-block: 0.28rem;
+  padding-inline: 0.72rem;
+  background-color: rgba(250, 244, 230, 0.94);
+  color: var(--color-ink-muted);
+  border: 1px solid var(--color-bronze);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-subtle);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Hide empty arched stone niche when a real character image exists */
+.character-card.has-image .character-card__empty {
+  display: none;
+}
+
+.character-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  padding-inline: var(--space-5);
+}
+
+.character-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.character-card__name {
+  color: var(--color-ink);
+}
+
+.character-card__role {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.character-card__text {
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.68;
+}
+
+/* 6. Optional Links Strip (Auto-hidden by js/site.js when empty)
+   -------------------------------------------------------------------------- */
+.links-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+}
+
+.links-strip__heading {
+  font-size: clamp(2.4rem, 1.9rem + 2vw, 3.5rem);
+}
+
+.links-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  list-style: none;
+}
+
+.links-list__btn {
+  min-inline-size: 7.5rem;
+}
+
+/* 7. Responsive Refinements (360px to 1920px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 44rem) {
+  /* Compact 2-row sticky header on phones, without header read CTA */
+  .site-nav {
+    padding-block-start: 0.125rem;
+  }
+
+  .site-nav__list {
+    inline-size: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: var(--space-1);
+  }
+
+  .site-nav__link {
+    font-size: var(--text-sm);
+    padding-inline: var(--space-2);
+  }
+
+  .site-nav__cta {
+    display: none;
+  }
+
+  /* Edge-to-edge painted terrace at mobile widths; 1.35:1 with the floor tiles
+     tucked just beneath the balustrade opens vertical sky so the 1.467:1 logo
+     fills the space between the curtains without touching the city */
+  .hero {
+    padding-block: 0 var(--space-6);
+  }
+
+  .hero__shell {
+    inline-size: 100%;
+    border-inline: 0;
+    border-block-start: 0;
+    border-radius: 0;
+  }
+
+  .hero-stage {
+    aspect-ratio: 1.35 / 1;
+    max-block-size: none;
+  }
+
+  .hero-stage__art {
+    inset-block-end: auto;
+    block-size: 110%;
+  }
+
+  .hero-stage__masthead {
+    inset-block-start: 1%;
+    block-size: 57%;
+    padding-inline: var(--space-4);
+  }
+
+  .scribe-banner {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-end: var(--space-6);
+  }
+
+  .scribe-banner__band {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hero-ledge__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+  }
+
+  .hero-ledge__tagline {
+    text-align: center;
+  }
+
+  .hero-ledge__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-ledge__actions .btn {
+    inline-size: 100%;
+  }
+
+  .episode-card__body,
+  .character-card__body {
+    padding-block: var(--space-4);
+    padding-inline: var(--space-4);
+  }
+}
+
+/* 8. Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .episode-card,
+  .episode-card:hover {
+    transform: none;
+  }
+}

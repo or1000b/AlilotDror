@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>תנאי רכישה וביטול | עלילות דרור</title>
+  <meta name="description" content="תנאי רכישה וביטול עסקה באתר עלילות דרור.">
+  <link rel="icon" type="image/png" href="assets/img/icon-256.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/legal.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html">
+        <img class="site-brand__icon" src="assets/img/logo-240.webp" width="240" height="164" alt="">
+        <span class="site-brand__name">עלילות דרור</span>
+      </a>
+
+      <nav class="site-nav" aria-label="ניווט ראשי">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html#episodes">פרקים</a></li>
+          <li><a class="site-nav__link" href="index.html#about">על הסדרה</a></li>
+          <li><a class="site-nav__link" href="index.html#characters">דמויות</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="site-account" data-account-link href="account.html">
+          <svg class="site-account__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20a7 7 0 0 1 14 0"/>
+          </svg>
+          <span data-account-label>כניסה</span>
+        </a>
+        <a class="site-admin-link" data-admin-link href="admin.html" hidden>ניהול</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="legal-main" data-page="legal" data-doc="terms">
+    <p class="load-error" data-load-error role="alert" hidden>האתר לא נטען כרגע. בדקו את החיבור לאינטרנט ורעננו את העמוד.</p>
+    <div class="container legal-shell">
+      <p class="legal-draft" data-draft hidden>טיוטה. הנוסח עוד לא אושר על ידי עורך דין.</p>
+
+      <div class="legal-layout">
+        <aside class="legal-sidebar">
+          <nav class="legal-toc parchment-frame" aria-label="בעמוד הזה">
+            <div class="woven-band woven-band--thin legal-toc__band" aria-hidden="true"></div>
+            <div class="legal-toc__inner">
+              <p class="legal-toc__heading" aria-hidden="true">בעמוד הזה</p>
+              <ul class="legal-toc__list" data-list="toc"></ul>
+            </div>
+          </nav>
+        </aside>
+
+        <article class="legal-doc parchment-frame">
+          <div class="woven-band woven-band--thin legal-doc__band" aria-hidden="true"></div>
+          <div class="legal-doc__inner parchment-column">
+            <header class="legal-doc__header">
+              <h1 class="legal-doc__title" data-f="title">תנאי רכישה וביטול</h1>
+              <div class="bronze-rule legal-doc__rule" aria-hidden="true">
+                <span class="bronze-rule__mark"></span>
+              </div>
+              <p class="legal-doc__intro" data-f="intro"></p>
+              <p class="legal-doc__updated" data-f="updated"></p>
+            </header>
+
+            <div class="legal-sections" data-list="section"></div>
+
+            <footer class="legal-doc__footer">
+              <div class="bronze-rule legal-doc__footer-rule" aria-hidden="true">
+                <span class="bronze-rule__mark"></span>
+              </div>
+              <div class="legal-doc__links">
+                <a class="btn btn--secondary" href="privacy.html">מדיניות פרטיות</a>
+                <a class="btn btn--ghost" href="index.html">לעמוד הבית</a>
+              </div>
+            </footer>
+          </div>
+        </article>
+      </div>
+
+      <template data-tpl="toc">
+        <li class="legal-toc__item"><a class="legal-toc__link"></a></li>
+      </template>
+
+      <template data-tpl="section">
+        <section class="legal-section">
+          <h2 class="legal-section__title" data-f="title"></h2>
+          <div class="legal-section__body" data-body></div>
+        </section>
+      </template>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img class="site-brand__icon" src="assets/img/logo-240.webp" width="240" height="164" alt="">
+        <div>
+          <p class="site-footer__title">עלילות דרור</p>
+          <p class="site-footer__tagline" data-f="tagline"></p>
+        </div>
+      </div>
+
+      <div class="site-footer__navs">
+        <nav class="site-footer__nav" aria-label="ניווט תחתון">
+          <a class="site-footer__link" href="index.html#episodes">פרקים</a>
+          <a class="site-footer__link" href="index.html#about">על הסדרה</a>
+          <a class="site-footer__link" href="index.html#characters">דמויות</a>
+          <a class="site-footer__link" href="#top">חזרה לראש העמוד</a>
+        </nav>
+
+        <nav class="site-footer__nav site-footer__nav--legal" aria-label="מידע משפטי">
+          <a class="site-footer__link" href="terms.html">תנאי רכישה</a>
+          <a class="site-footer__link" href="terms.html#cancel">ביטול עסקה</a>
+          <a class="site-footer__link" href="privacy.html">מדיניות פרטיות</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/legal.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

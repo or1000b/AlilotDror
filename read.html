@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>קריאת פרק | עלילות דרור</title>
+  <link rel="icon" type="image/png" href="assets/img/icon-256.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/reader.css">
+</head>
+<body class="reader-body">
+  <a class="skip-link" href="#reader-stage">דילוג לעמוד הקומיקס</a>
+
+  <div class="reader" data-reader data-mode="page" data-surface="dark">
+    <header class="reader-bar">
+      <a class="btn btn--quiet reader-home" href="index.html" title="חזרה לעמוד הבית">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5.5 9.5V20h13V9.5"></path>
+        </svg>
+        <span class="reader-bar__label">לעמוד הבית</span>
+      </a>
+
+      <div class="reader-episode">
+        <span class="reader-episode__badge"><span>פרק</span> <span data-f="number"></span></span>
+        <h1 class="reader-episode__title" data-f="title">עלילות דרור</h1>
+      </div>
+
+      <div class="reader-tools">
+        <div class="reader-mode-group" role="group" aria-label="מצב תצוגה">
+          <button type="button" class="btn btn--quiet reader-mode-btn" data-set-mode="page" aria-pressed="true" title="תצוגת עמוד יחיד">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="3" width="14" height="18" rx="1.5"></rect>
+              <line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="9" y1="12" x2="15" y2="12"></line>
+            </svg>
+            <span class="reader-bar__label">עמוד</span>
+          </button>
+          <button type="button" class="btn btn--quiet reader-mode-btn" data-set-mode="scroll" aria-pressed="false" title="תצוגת גלילה רציפה">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="2.5" width="14" height="8" rx="1.5"></rect>
+              <rect x="5" y="13.5" width="14" height="8" rx="1.5"></rect>
+            </svg>
+            <span class="reader-bar__label">גלילה</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn--quiet btn--icon reader-fs-btn" data-fullscreen title="מסך מלא">
+          <svg class="reader-fs-btn__icon-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 4 20 4 20 9"></polyline>
+            <polyline points="9 20 4 20 4 15"></polyline>
+            <polyline points="20 15 20 20 15 20"></polyline>
+            <polyline points="4 9 4 4 9 4"></polyline>
+          </svg>
+          <svg class="reader-fs-btn__icon-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 14 10 14 10 20"></polyline>
+            <polyline points="20 10 14 10 14 4"></polyline>
+            <polyline points="14 20 14 14 20 14"></polyline>
+            <polyline points="10 4 10 10 4 10"></polyline>
+          </svg>
+          <span class="sr-only reader-fs-btn__text-enter">מסך מלא</span>
+          <span class="sr-only reader-fs-btn__text-exit">יציאה ממסך מלא</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="reader-main" id="reader-stage" tabindex="-1">
+      <p class="load-error" data-load-error role="alert" hidden>האתר לא נטען כרגע. בדקו את החיבור לאינטרנט ורעננו את העמוד.</p>
+      <div class="reader-stage" data-stage></div>
+
+      <aside class="reader-end" aria-label="סיום הפרק">
+        <p class="reader-end__label">סוף הפרק</p>
+        <div class="reader-end__actions">
+          <a class="btn btn--primary btn--sm reader-end__btn" data-next-episode>
+            <span>לפרק הבא</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="11 6 5 12 11 18"></polyline>
+            </svg>
+          </a>
+          <button type="button" class="btn btn--quiet btn--sm reader-end__btn" data-restart>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12a8 8 0 1 0 2.35-5.65L4 8.5"></path>
+              <polyline points="4 4 4 8.5 8.5 8.5"></polyline>
+            </svg>
+            <span>מההתחלה</span>
+          </button>
+          <a class="btn btn--quiet btn--sm reader-end__btn" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5"></path>
+              <path d="M5.5 9.5V20h13V9.5"></path>
+            </svg>
+            <span>לעמוד הבית</span>
+          </a>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="reader-controls" aria-label="ניווט בין עמודים">
+      <button type="button" class="btn btn--quiet reader-nav-btn" data-prev title="לעמוד הקודם">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="13 6 19 12 13 18"></polyline>
+        </svg>
+        <span class="reader-nav-btn__label">הקודם</span>
+      </button>
+
+      <div class="reader-scrub">
+        <input type="range" class="reader-range" data-range min="1" max="1" value="1" aria-label="בחירת עמוד">
+        <p class="reader-counter" aria-live="polite" aria-atomic="true">
+          <span class="reader-counter__prefix">עמוד</span>
+          <span class="reader-counter__ratio" dir="ltr">
+            <span class="reader-counter__num" data-f="current">1</span>
+            <span class="reader-counter__sep" aria-hidden="true">/</span>
+            <span class="sr-only">מתוך</span>
+            <span class="reader-counter__num" data-f="total">1</span>
+          </span>
+        </p>
+      </div>
+
+      <button type="button" class="btn btn--quiet reader-nav-btn" data-next title="לעמוד הבא">
+        <span class="reader-nav-btn__label">הבא</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="11 6 5 12 11 18"></polyline>
+        </svg>
+      </button>
+    </footer>
+
+    <section class="reader-missing" aria-labelledby="missing-title">
+      <div class="parchment-frame parchment-frame--padded reader-missing__card">
+        <div class="reader-missing__art" aria-hidden="true">
+          <svg viewBox="0 0 124 92" fill="none">
+            <rect x="8" y="8" width="108" height="76" rx="2" fill="#faf4e6" stroke="#734f1e" stroke-width="1.8"></rect>
+            <rect x="13" y="13" width="98" height="66" rx="1" fill="#f3e9d2" stroke="#a98f67" stroke-width="1"></rect>
+            <rect x="20" y="20" width="44" height="52" fill="#ebddc0" stroke="#231912" stroke-width="1.5"></rect>
+            <rect x="70" y="20" width="34" height="23" fill="#e8d8b9" stroke="#231912" stroke-width="1.5"></rect>
+            <rect x="70" y="49" width="34" height="23" fill="#faf4e6" stroke="#734f1e" stroke-width="1.4" stroke-dasharray="4 3"></rect>
+            <path d="M28 34h28M28 43h22M28 52h25" stroke="#544234" stroke-width="1.5" stroke-linecap="round" opacity="0.65"></path>
+            <path d="M87 26.5 L92 31.5 L87 36.5 L82 31.5 Z" fill="#c89436" stroke="#734f1e" stroke-width="1"></path>
+          </svg>
+        </div>
+        <h1 class="reader-missing__title" id="missing-title">הפרק לא נמצא</h1>
+        <p class="reader-missing__text">הפרק שחיפשתם אינו זמין כרגע או שהקישור אינו תקין.</p>
+        <a class="btn btn--primary" href="index.html">חזרה לעמוד הבית</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
