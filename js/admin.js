@@ -5,7 +5,8 @@
   var $ = UI.$, $$ = UI.$$, fill = UI.fill, rows = DATA.rows;
   var page = $('[data-page="admin"]');
   var STATUS = { draft: "טיוטה", soon: "בקרוב", published: "פורסם" };
-  var TYPES = { "image/webp": "webp", "image/jpeg": "jpg", "image/png": "png" }, MAX = 10 * 1024 * 1024;
+  var TYPES = { "image/webp": "webp", "image/jpeg": "jpg", "image/png": "png" }, MB = 1024 * 1024;
+  var MAX = 100 * MB, STORED = 10 * MB;   // the largest image that may be chosen, and that the storage accepts
 
   function view(name) { $$("[data-view]", page).forEach(function (v) { v.hidden = v.getAttribute("data-view") !== name; }); }
   function fail(text) { return Promise.reject({ say: text }); }
@@ -33,14 +34,34 @@
   // ---------- image files ----------
   function checkImage(file) {
     if (!TYPES[file.type]) return "הקובץ " + file.name + " הוא לא תמונה מסוג JPG, PNG או WebP.";
-    if (file.size > MAX) return "הקובץ " + file.name + " גדול מ-10 מגה.";
+    if (file.size > MAX) return "הקובץ " + file.name + " גדול מ-100 מגה.";
     return "";
+  }
+  // An image that is too big for the storage is saved again as WebP, and made smaller only if that is not enough.
+  function fit(file) {
+    if (file.size <= STORED) return Promise.resolve(file);
+    return createImageBitmap(file).then(function (image) {
+      var canvas = document.createElement("canvas");
+      function save(type) { return new Promise(function (done) { canvas.toBlob(done, type, 0.92); }); }
+      function attempt(scale) {
+        canvas.width = Math.round(image.width * scale); canvas.height = Math.round(image.height * scale);
+        canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+        return save("image/webp").then(function (blob) { return blob && blob.type === "image/webp" ? blob : save("image/jpeg"); })   // some browsers cannot write WebP
+          .then(function (blob) {
+            if (blob && blob.size <= STORED) { image.close(); return blob; }
+            return scale > 0.05 ? attempt(scale * 0.8) : fail("אי אפשר להקטין את הקובץ " + file.name + ".");
+          });
+      }
+      return attempt(Math.min(1, 16383 / Math.max(image.width, image.height)));   // the largest side of a WebP image
+    });
   }
   function upload(bucket, folder, file) {
     var bad = checkImage(file);
     if (bad) return fail(bad);
-    var path = folder + "/" + crypto.randomUUID() + "." + TYPES[file.type];
-    return rows(DB.storage.from(bucket).upload(path, file, { contentType: file.type, cacheControl: "31536000" })).then(function () { return path; });
+    return fit(file).then(function (image) {
+      var path = folder + "/" + crypto.randomUUID() + "." + TYPES[image.type];
+      return rows(DB.storage.from(bucket).upload(path, image, { contentType: image.type, cacheControl: "31536000" })).then(function () { return path; });
+    });
   }
   function removeFiles(bucket, paths) {
     paths = paths.filter(Boolean);
@@ -152,7 +173,8 @@
     rows(DB.from("pages").select("page_number").eq("episode_id", episode.id).order("page_number", { ascending: false }).limit(1)).then(function (last) {
       var number = last.length ? last[0].page_number : 0;
       return files.reduce(function (before, file, i) {
-        return before.then(function () { tell("מעלה עמוד " + (i + 1) + " מתוך " + files.length); return Promise.all([upload("comic-pages", "ep-" + episode.id, file), createImageBitmap(file)]); })
+        return before.then(function () { tell("מעלה עמוד " + (i + 1) + " מתוך " + files.length); return fit(file); })
+          .then(function (image) { return Promise.all([upload("comic-pages", "ep-" + episode.id, image), createImageBitmap(image)]); })
           .then(function (r) {
             return changed(DB.from("pages").insert({ episode_id: episode.id, page_number: ++number, image_path: r[0], width: r[1].width, height: r[1].height }))
               .catch(function (err) { return removeFiles("comic-pages", [r[0]]).then(function () { throw err; }); });
